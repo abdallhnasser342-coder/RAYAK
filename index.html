@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a35">
+<meta name="description" content="رأيك منصة استطلاعات رأي تربط المشاركين بالشركات والباحثين.">
+<title>رأيك | RAYAK</title>
+<style>
+:root{
+ --navy:#101a35;--navy2:#172747;--teal:#16b8a6;--teal2:#0f9488;
+ --gold:#d9b56d;--bg:#f4f7fb;--card:#fff;--text:#172238;--muted:#718096;
+ --line:#e5eaf1;--danger:#d9534f;--shadow:0 12px 35px rgba(16,26,53,.09);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topbar{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:20;box-shadow:0 5px 20px #101a3520}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,var(--teal),#087d83);display:grid;place-items:center;color:#fff;font-size:20px}
+.brand small{display:block;font-size:10px;color:#c4d1e5;font-weight:400;margin-top:2px}
+.icon-btn{border:1px solid #ffffff35;background:#ffffff10;color:#fff;border-radius:12px;width:42px;height:42px;font-size:22px}
+.wrap{max-width:1150px;margin:auto;padding:22px 16px 50px}
+.drawer-backdrop{position:fixed;inset:0;background:#07112688;z-index:40;display:none}.drawer-backdrop.show{display:block}
+.drawer{position:fixed;z-index:41;top:0;right:0;height:100dvh;width:min(310px,86vw);background:var(--navy);color:#fff;padding:20px;transform:translateX(105%);transition:.25s;overflow:auto;box-shadow:-15px 0 40px #0003}
+.drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.drawer-links{display:grid;gap:7px}.drawer-links button{border:0;background:transparent;color:#d7e0ee;text-align:right;padding:13px 14px;border-radius:11px;font-size:14px}
+.drawer-links button.active,.drawer-links button:hover{background:#ffffff18;color:#fff;border-right:3px solid var(--teal)}
+.drawer-note{font-size:11px;color:#9fb0c9;line-height:1.8;margin-top:24px;border-top:1px solid #ffffff22;padding-top:15px}
+.page{display:none;animation:fade .2s}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(125deg,#101a35,#1a3153 70%,#0d7778);color:#fff;border-radius:24px;padding:30px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff18;border-radius:50%;left:-55px;top:-80px;box-shadow:0 0 0 30px #ffffff08,0 0 0 65px #ffffff05}
+.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 12px;line-height:1.5;position:relative;z-index:1}.hero p{color:#d4e0ef;line-height:1.9;max-width:650px;position:relative;z-index:1;margin:0 0 22px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn.primary{background:var(--teal);color:#fff}.btn.primary:hover{background:var(--teal2)}.btn.light{background:#fff;color:var(--navy)}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.gold{background:var(--gold);color:#18233a}.btn.danger{background:#fff0ef;color:var(--danger)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{font-size:20px;margin:0}.muted{color:var(--muted);font-size:13px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 20px #18274708}
+.stat{font-size:26px;font-weight:800;color:var(--navy);margin:8px 0}.stat-label{font-size:12px;color:var(--muted)}
+.card h3{margin:0 0 9px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#e9f8f6;color:#087e75;font-size:11px;font-weight:700}
+.notice{background:#fff8e8;border:1px solid #f2dfb4;color:#735a25;border-radius:12px;padding:13px 15px;font-size:12px;line-height:1.9;margin:15px 0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#48556b}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;color:var(--text);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #16b8a615}
+.field textarea{min-height:90px;resize:vertical}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.list{display:grid;gap:10px}.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.list-row strong{font-size:13px}.list-row small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:13px;font-size:13px}
+.kicker{color:var(--teal2);font-size:12px;font-weight:800;margin-bottom:8px}.page-title{font-size:25px;margin:5px 0 7px;color:var(--navy)}.page-intro{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.9}
+.footer-note{text-align:center;color:#8a96a8;font-size:11px;margin-top:30px;line-height:1.8}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.grid.two{grid-template-columns:1fr}.hero{padding:24px 19px}.wrap{padding:17px 12px 35px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.topbar{padding:0 12px}.brand{font-size:18px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head{align-items:flex-start;flex-direction:column}}
+
+/* Homepage refresh */
+.home-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;min-height:330px}
+.hero-copy{position:relative;z-index:2}.hero-tag{display:inline-flex;align-items:center;gap:7px;background:#ffffff16;border:1px solid #ffffff25;color:#a9f2e8;padding:7px 12px;border-radius:30px;font-size:11px;margin-bottom:15px}
+.hero h1 em{font-style:normal;color:#75e5d8}.hero p{font-size:14px;max-width:560px}
+.hero-visual{position:relative;z-index:1;min-height:240px;display:grid;place-items:center}
+.hero-orbit{width:220px;height:220px;border-radius:50%;border:1px solid #ffffff30;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#ffffff16,transparent 67%)}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;inset:18px}.hero-orbit:after{inset:-17px}
+.hero-bubble{width:120px;height:120px;border-radius:34px;background:linear-gradient(145deg,#21c7b2,#087e83);display:grid;place-items:center;font-size:58px;box-shadow:0 18px 45px #001b2c66;transform:rotate(-8deg)}
+.float-chip{position:absolute;background:#fff;color:var(--navy);padding:10px 13px;border-radius:12px;font-size:11px;font-weight:800;box-shadow:0 10px 28px #00142655}
+.float-chip.one{top:25px;right:-12px}.float-chip.two{bottom:22px;left:-15px}
+.home-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}
+.trust-item{background:#ffffff12;border:1px solid #ffffff20;border-radius:13px;padding:12px;text-align:center;color:#e7f4f5;font-size:11px;line-height:1.8}
+.home-section{margin-top:30px}.home-section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:15px}
+.home-section-title h2{margin:0;color:var(--navy);font-size:21px}.home-section-title p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.feature-card{position:relative;overflow:hidden;min-height:150px}.feature-icon{width:43px;height:43px;border-radius:13px;background:#e8f8f6;color:#07877d;display:grid;place-items:center;font-size:21px;margin-bottom:12px}
+.step-card{display:flex;gap:13px;align-items:flex-start}.step-number{flex:0 0 35px;height:35px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.home-cta{background:linear-gradient(110deg,#e8f8f6,#fff);border:1px solid #ccece7;border-radius:20px;padding:23px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:25px}
+.home-cta h2{margin:0 0 7px;font-size:19px;color:var(--navy)}.home-cta p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.policy-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.policy-tabs button{border:1px solid var(--line);background:#fff;color:var(--text);padding:10px 14px;border-radius:10px;font-size:12px;font-weight:700}
+.policy-tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.policy-panel{display:none}.policy-panel.active{display:block}
+.policy-panel h3{margin:18px 0 7px}.policy-panel p,.policy-panel li{font-size:13px;line-height:2;color:var(--muted)}
+@media(max-width:700px){.home-hero{grid-template-columns:1fr}.hero-visual{min-height:180px}.hero-orbit{width:165px;height:165px}.hero-bubble{width:95px;height:95px;font-size:45px}.home-trust{grid-template-columns:1fr}.home-cta{align-items:flex-start;flex-direction:column}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+ <button class="icon-btn" id="menuOpen" aria-label="فتح القائمة">☰</button>
+ <div class="brand"><div class="brand-mark">ر</div><div>رأيك <small>RAYAK · رأيك له قيمة</small></div></div>
+ <button class="icon-btn" id="quickProfile" aria-label="الملف الشخصي">♙</button>
+</header>
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="القائمة الرئيسية">
+ <div class="drawer-head"><div class="brand"><div class="brand-mark">ر</div><div>رأيك <small>القائمة الرئيسية</small></div></div><button class="icon-btn" id="menuClose">×</button></div>
+ <nav class="drawer-links" id="drawerLinks">
+  <button data-page="home" class="active">⌂　 الرئيسية</button>
+  <button data-page="login">↪　 تسجيل الدخول</button>
+  <button data-page="signup">＋　 إنشاء حساب</button>
+  <button data-page="surveys">▤　 الاستطلاعات</button>
+  <button data-page="survey-details">☷　 تفاصيل الاستطلاع</button>
+  <button data-page="wallet">◈　 الأرباح والمحفظة</button>
+  <button data-page="referrals">♧　 الإحالات</button>
+  <button data-page="profile">♙　 الملف الشخصي والإعدادات</button>
+  <button data-page="companies">▣　 الشركات والباحثون</button>
+  <button data-page="about">ⓘ　 الإدارة ومن نحن والدعم</button>
+ </nav>
+ <div class="drawer-note">التنقل بين الصفحات من هذه القائمة فقط. لا توجد قائمة سفلية.</div>
+</aside>
+
+<main class="wrap">
+<section class="page active" id="page-home">
+ <div class="hero home-hero">
+  <div class="hero-copy">
+   <div class="hero-tag">✦ منصة عربية لاستطلاعات الرأي</div>
+   <h1>صوتك مهم...<br><em>ورأيك يصنع فرقًا.</em></h1>
+   <p>شارك رأيك في استطلاعات متنوعة، وساعد الشركات والباحثين على فهم الناس بصورة أفضل. شارك بوقتك ورأيك، واحصل على مكافآت عند قبول مشاركتك في الاستطلاعات الممولة.</p>
+   <div class="hero-actions">
+    <button class="btn primary" data-go="signup">ابدأ مجانًا الآن ←</button>
+    <button class="btn light" data-go="surveys">اكتشف الاستطلاعات</button>
+   </div>
+   <div class="home-trust">
+    <div class="trust-item">✓ التسجيل مجاني<br>بدون رسوم اشتراك</div>
+    <div class="trust-item">◈ مكافآت واضحة<br>بعد مراجعة المشاركة</div>
+    <div class="trust-item">◎ خصوصيتك مهمة<br>بياناتك لها ضوابط</div>
+   </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+   <div class="hero-orbit"><div class="hero-bubble">ر</div><div class="float-chip one">رأيك له قيمة</div><div class="float-chip two">شارك · ساهم · اكسب</div></div>
+  </div>
+ </div>
+
+ <div class="home-section">
+  <div class="home-section-title"><div><h2>ابدأ رحلتك مع رأيك</h2><p>ثلاث خطوات بسيطة تفصلك عن أول مشاركة.</p></div></div>
+  <div class="grid">
+   <div class="card feature-card"><div class="feature-icon">♙</div><h3>1. أنشئ حسابك</h3><p>سجّل بياناتك الأساسية مجانًا، وأكمل ملفك لتظهر لك الاستطلاعات الملائمة.</p></div>
+   <div class="card feature-card"><div class="feature-icon">☷</div><h3>2. شارك برأيك</h3><p>اختر استطلاعًا متاحًا لك، واقرأ الشروط وأجب بصدق واهتمام.</p></div>
+   <div class="card feature-card"><div class="feature-icon">◈</div><h3>3. احصل على مكافأتك</h3><p>بعد مراجعة المشاركة واعتمادها، تُضاف المكافأة المستحقة وفق شروط الاستطلاع.</p></div>
+  </div>
+ </div>
+
+ <div class="home-section">
+  <div class="home-section-title"><div><h2>لماذا تختار رأيك؟</h2><p>تجربة مبنية على الوضوح والاحترام.</p></div></div>
+  <div class="grid two">
+   <div class="card"><h3>✦ فرص تناسب اهتماماتك</h3><p>استطلاعات في موضوعات مختلفة، وتُحدد أهلية المشاركة حسب شروط كل دراسة.</p></div>
+   <div class="card"><h3>♧ لا تدفع للمشاركة</h3><p>إنشاء حساب المشارك والمشاركة في الاستطلاعات مجانيان. لا نطلب منك إيداع أموال للحصول على فرصة مشاركة.</p></div>
+   <div class="card"><h3>⌁ مراجعة قبل المكافأة</h3><p>نراجع جودة الإجابات وأهلية المشاركة قبل اعتماد أي مكافأة، لحماية نزاهة نتائج الأبحاث.</p></div>
+   <div class="card"><h3>◉ احترام الخصوصية</h3><p>نوضح البيانات المطلوبة وأغراض استخدامها، ونسعى إلى حماية معلومات المشاركين.</p></div>
+  </div>
+ </div>
+
+ <div class="home-cta">
+  <div><h2>جاهز تشاركنا رأيك؟</h2><p>ابدأ بإنشاء حساب مجاني، وتابع الاستطلاعات التي تناسبك عند توفرها.</p></div>
+  <button class="btn primary" data-go="signup">إنشاء حساب مجاني</button>
+ </div>
+
+ <div class="home-section">
+  <div class="home-section-title"><div><h2>أسئلة سريعة</h2><p>إجابات مختصرة قبل أن تبدأ.</p></div></div>
+  <div class="grid two">
+   <div class="card"><h3>هل التسجيل مجاني؟</h3><p>نعم، التسجيل والمشاركة للمستخدمين مجانيان تمامًا.</p></div>
+   <div class="card"><h3>هل كل استطلاع يضمن مكافأة؟</h3><p>المكافأة تُعرض حسب شروط الاستطلاع، ولا تُعتمد إلا بعد إكمال المشاركة ومراجعتها.</p></div>
+  </div>
+ </div>
+ <div class="notice">ملاحظة: هذه نسخة تجريبية للواجهة. الاستطلاعات والأرصدة والمكافآت المعروضة ليست معاملات مالية حقيقية قبل تشغيل النظام وربطه بالخادم.</div>
+</section>
+
+<section class="page" id="page-login">
+ <div class="kicker">مرحبًا بعودتك</div><h1 class="page-title">تسجيل الدخول</h1><p class="page-intro">ادخل إلى حسابك لمتابعة الاستطلاعات والمكافآت.</p>
+ <div class="card">
+  <form id="loginForm" class="form-grid">
+   <div class="field full"><label>البريد الإلكتروني</label><input type="email" required placeholder="name@example.com"></div>
+   <div class="field full"><label>كلمة المرور</label><input type="password" required minlength="6" placeholder="••••••••"></div>
+   <div class="field full"><button class="btn primary" type="submit">دخول</button></div>
+  </form>
+  <p class="muted" style="margin-top:15px">ليس لديك حساب؟ <a href="#" data-go="signup">أنشئ حسابًا جديدًا</a></p>
+  <div class="notice">تسجيل الدخول هنا تجريبي فقط؛ يلزم ربط Supabase Auth قبل استقبال حسابات حقيقية.</div>
+ </div>
+</section>
+
+<section class="page" id="page-signup">
+ <div class="kicker">انضم إلى رأيك</div><h1 class="page-title">إنشاء حساب جديد</h1><p class="page-intro">التسجيل والمشاركة مجانيان تمامًا. لا تطلب المنصة من المشاركين دفع أي رسوم.</p>
+ <div class="card">
+  <form id="signupForm" class="form-grid">
+   <div class="field"><label>الاسم بالكامل</label><input required id="regName" placeholder="اسمك"></div>
+   <div class="field"><label>الدولة</label><select required><option value="">اختر الدولة</option><option>مصر</option><option>السعودية</option><option>الإمارات</option><option>الأردن</option><option>المغرب</option><option>دولة أخرى</option></select></div>
+   <div class="field"><label>البريد الإلكتروني</label><input type="email" required placeholder="name@example.com"></div>
+   <div class="field"><label>رقم الهاتف</label><input type="tel" required placeholder="رقم الهاتف"></div>
+   <div class="field"><label>كلمة المرور</label><input type="password" required minlength="6"></div>
+   <div class="field"><label>تأكيد كلمة المرور</label><input type="password" required minlength="6"></div>
+   <div class="field full"><label><input type="checkbox" required style="width:auto"> أوافق على شروط الاستخدام وسياسة الخصوصية.</label></div>
+   <div class="field full"><button class="btn primary" type="submit">إنشاء الحساب</button></div>
+  </form>
+  <div class="notice">النموذج للعرض فقط ولا ينشئ حسابًا حقيقيًا قبل ربط نظام تسجيل آمن بالخادم.</div>
+ </div>
+</section>
+
+<section class="page" id="page-surveys">
+ <div class="kicker">فرص المشاركة</div><h1 class="page-title">الاستطلاعات المتاحة</h1><p class="page-intro">تظهر الاستطلاعات الفعلية هنا بعد إضافتها واعتماد تمويلها من الإدارة.</p>
+ <div class="grid two">
+  <div class="card"><h3>استطلاع تجريبي عن عادات التسوق</h3><p>نموذج توضيحي فقط · 5 دقائق · مكافأة افتراضية 5 جنيهات</p><div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><span class="pill">تجريبي غير ممول</span><button class="btn primary" data-go="survey-details">عرض التفاصيل</button></div></div>
+  <div class="card"><h3>استطلاع تجريبي عن استخدام التطبيقات</h3><p>نموذج توضيحي فقط · 7 دقائق · مكافأة افتراضية 7 جنيهات</p><div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><span class="pill">تجريبي غير ممول</span><button class="btn primary" data-go="survey-details">عرض التفاصيل</button></div></div>
+ </div>
+ <div class="notice">لن تُحتسب مكافأة لأي مشاركة إلا إذا كان الاستطلاع ممولًا، وكانت الإجابات مكتملة واجتازت المراجعة. لا تعتبر الأمثلة المعروضة فرص ربح حقيقية.</div>
+</section>
+
+<section class="page" id="page-survey-details">
+ <div class="kicker">صفحة المشاركة</div><h1 class="page-title">تفاصيل الاستطلاع</h1><p class="page-intro">اقرأ الشروط قبل البدء. المشاركة التجريبية التالية لا تُضيف أموالًا إلى حسابك.</p>
+ <div class="card">
+  <span class="pill">مثال توضيحي</span><h2 style="font-size:19px">عادات التسوق والشراء عبر الإنترنت</h2>
+  <p class="muted">المدة المتوقعة: 5 دقائق · المكافأة الافتراضية: 5 جنيهات · الحالة: غير ممول</p><hr>
+  <form id="surveyForm">
+   <div class="field"><label>1. كم مرة تتسوق عبر الإنترنت؟</label><select required><option value="">اختر إجابة</option><option>يوميًا</option><option>أسبوعيًا</option><option>شهريًا</option><option>نادرًا</option></select></div>
+   <div class="field" style="margin-top:14px"><label>2. ما العامل الأهم عند الشراء؟</label><select required><option value="">اختر إجابة</option><option>السعر</option><option>الجودة</option><option>سرعة التوصيل</option><option>التقييمات</option></select></div>
+   <div class="field" style="margin-top:14px"><label>3. اكتب اقتراحًا لتحسين تجربة التسوق (اختياري)</label><textarea placeholder="اكتب رأيك..."></textarea></div>
+   <div class="form-actions"><button class="btn primary" type="submit">إرسال المشاركة التجريبية</button><button class="btn outline" type="button" data-go="surveys">رجوع للاستطلاعات</button></div>
+  </form>
+ </div>
+</section>
+
+<section class="page" id="page-wallet">
+ <div class="kicker">الرصيد والمكافآت</div><h1 class="page-title">الأرباح والمحفظة</h1><p class="page-intro">تابع رصيدك وطلبات السحب. الأرقام في هذه النسخة تجريبية ولا تمثل مستحقات مالية.</p>
+ <div class="grid">
+  <div class="card"><div class="stat" id="walletBalance">0.00 ج</div><div class="stat-label">الرصيد المتاح التجريبي</div></div>
+  <div class="card"><div class="stat">0.00 ج</div><div class="stat-label">قيد المراجعة</div></div>
+  <div class="card"><div class="stat">100 ج</div><div class="stat-label">الحد الأدنى لطلب السحب</div></div>
+ </div>
+ <div class="section-head"><h2>طلب سحب مكافآتك</h2></div>
+ <div class="card">
+  <form id="participantWithdraw" class="form-grid">
+   <div class="field"><label>المبلغ المطلوب (جنيه)</label><input type="number" min="100" required placeholder="100"></div>
+   <div class="field"><label>وسيلة الاستلام</label><select required><option value="">اختر الوسيلة</option><option>محفظة إلكترونية</option><option>وسيلة أخرى (تحددها الإدارة)</option></select></div>
+   <div class="field full"><label>رقم المحفظة</label><input type="tel" required placeholder="01xxxxxxxxx"></div>
+   <div class="field full"><button class="btn primary" type="submit">إرسال طلب السحب التجريبي</button></div>
+  </form>
+  <div class="notice">طلب السحب في هذه الواجهة لا ينفذ تحويلًا. عند الإطلاق، تتم مراجعة الطلبات وصرف المكافآت من خلال الإدارة بعد التحقق من الرصيد والهوية وبيانات المحفظة.</div>
+ </div>
+ <div class="section-head"><h2>سجل العمليات</h2></div><div class="empty">لا توجد عمليات مسجلة حتى الآن.</div>
+</section>
+
+<section class="page" id="page-referrals">
+ <div class="kicker">ادعُ أصدقاءك</div><h1 class="page-title">نظام الإحالات</h1><p class="page-intro">شارك رابط الدعوة الخاص بك. أي مكافآت إحالة مستقبلية تخضع لشروط معلنة ومراجعة تمنع الحسابات الوهمية.</p>
+ <div class="card">
+  <h3>رابط الإحالة الخاص بك</h3>
+  <div style="display:flex;gap:8px;margin-top:12px"><input id="refLink" readonly value="سيظهر رابطك بعد إنشاء حساب فعلي" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:12px"><button class="btn primary" id="copyRef">نسخ</button></div>
+  <div class="grid" style="margin-top:18px"><div><div class="stat">0</div><div class="stat-label">دعوات مسجلة</div></div><div><div class="stat">0.00 ج</div><div class="stat-label">مكافآت إحالة</div></div></div>
+ </div>
+ <div class="notice">لا توجد مكافأة إحالة مفعلة في النسخة الحالية. لا يتم دفع مكافآت لمجرد التسجيل؛ يجب تطبيق شروط مكافحة الاحتيال واعتمادها من الإدارة.</div>
+</section>
+
+<section class="page" id="page-profile">
+ <div class="kicker">بياناتك وتفضيلاتك</div><h1 class="page-title">الملف الشخصي والإعدادات</h1><p class="page-intro">راجع بيانات حسابك وإعدادات الأمان والإشعارات.</p>
+ <div class="card">
+  <form id="profileForm" class="form-grid">
+   <div class="field"><label>الاسم</label><input id="profileName" placeholder="لم يتم تسجيل الدخول"></div>
+   <div class="field"><label>البريد الإلكتروني</label><input type="email" placeholder="name@example.com"></div>
+   <div class="field"><label>الدولة</label><select><option>مصر</option><option>السعودية</option><option>الإمارات</option><option>دولة أخرى</option></select></div>
+   <div class="field"><label>اللغة</label><select><option>العربية</option><option>English</option></select></div>
+   <div class="field full"><label><input type="checkbox" checked style="width:auto"> استقبال تنبيهات الاستطلاعات الجديدة</label></div>
+   <div class="field full"><button class="btn primary" type="submit">حفظ التعديلات التجريبية</button></div>
+  </form>
+ </div>
+ <div class="section-head"><h2>الأمان</h2></div><div class="card"><p class="muted">تغيير كلمة المرور، تأكيد البريد، والتحقق من رقم الهاتف يجب تنفيذها من خلال نظام مصادقة آمن متصل بالخادم.</p></div>
+</section>
+
+<section class="page" id="page-companies">
+ <div class="kicker">للشركات والباحثين</div><h1 class="page-title">الشركات والباحثون</h1><p class="page-intro">الشركات لا تنشئ حملاتها بنفسها من الموقع في هذه المرحلة. التواصل والاتفاق وإدارة الاستطلاعات يتم مع إدارة رأيك مباشرة.</p>
+ <div class="grid two">
+  <div class="card"><h3>اطلب استطلاع رأي</h3><p>أرسل نبذة عن شركتك والجمهور المستهدف وعدد المشاركين المطلوب، وسيتواصل معك فريق رأيك لمناقشة التفاصيل والتكلفة.</p></div>
+  <div class="card"><h3>إيداع رصيد للشركات</h3><p>تحويل يدوي إلى رقم المحفظة الرسمي للمنصة، ثم إرسال إثبات التحويل. تتم إضافة الرصيد بعد التحقق الفعلي من وصوله.</p></div>
+ </div>
+ <div class="section-head"><h2>التواصل مع إدارة رأيك فقط</h2></div>
+ <div class="card">
+  <form id="companyContact" class="form-grid">
+   <div class="field"><label>اسم الشركة</label><input required placeholder="اسم الشركة أو المؤسسة"></div>
+   <div class="field"><label>اسم مسؤول التواصل</label><input required placeholder="الاسم"></div>
+   <div class="field"><label>البريد الإلكتروني</label><input type="email" required placeholder="business@example.com"></div>
+   <div class="field"><label>رقم الهاتف</label><input type="tel" required placeholder="رقم التواصل"></div>
+   <div class="field"><label>نوع الطلب</label><select required><option value="">اختر</option><option>طلب إنشاء استطلاع</option><option>استفسار عن الأسعار</option><option>إيداع رصيد</option><option>طلب سحب رصيد</option><option>شراكة أو تعاون</option><option>استفسار آخر</option></select></div>
+   <div class="field"><label>الميزانية التقديرية (اختياري)</label><input type="number" min="0" placeholder="بالجنيه المصري"></div>
+   <div class="field full"><label>تفاصيل الطلب</label><textarea required placeholder="اكتب تفاصيل طلبك..."></textarea></div>
+   <div class="field full"><button class="btn primary" type="submit">إرسال طلب التواصل</button></div>
+  </form>
+  <div class="notice">النموذج يعرض آلية التواصل فقط. لن يصل الطلب للإدارة فعليًا إلا بعد ربطه بخادم أو بريد/نظام استقبال موثوق.</div>
+ </div>
+ <div class="section-head"><h2>بيانات التحويل للشركات</h2></div>
+ <div class="card">
+  <p class="muted">رقم المحفظة الرسمي للإيداع:</p><h3 id="companyWalletDisplay" style="font-size:21px;letter-spacing:1px">يُضاف رقم المحفظة قبل الإطلاق</h3>
+  <p class="muted">اسم المستفيد: إدارة رأيك | RAYAK</p>
+  <p class="muted">بعد التحويل، أرسل صورة الإيصال ورقم العملية إلى إدارة المنصة فقط. لا تعتبر لقطة الشاشة وحدها تأكيدًا لوصول الأموال.</p>
+ </div>
+</section>
+
+<section class="page" id="page-about">
+ <div class="kicker">معلومات المنصة</div><h1 class="page-title">الإدارة ومن نحن والدعم</h1><p class="page-intro">صفحة واحدة تضم المعلومات الأساسية والسياسات والدعم وإدارة الطلبات.</p>
+ <div class="policy-tabs">
+  <button class="active" data-policy="aboutPanel">من نحن</button>
+  <button data-policy="privacyPanel">سياسة الخصوصية</button>
+  <button data-policy="termsPanel">شروط الاستخدام</button>
+  <button data-policy="supportPanel">الدعم وآلية العمل</button>
+ </div>
+ <div class="card">
+  <div class="policy-panel active" id="aboutPanel">
+   <span class="pill">من نحن</span>
+   <h3>رأيك | RAYAK — صوت الناس له قيمة</h3>
+   <p>رأيك منصة عربية متخصصة في استطلاعات الرأي وأبحاث السوق، هدفها بناء حلقة وصل واضحة بين المشاركين من الجمهور وبين الشركات والباحثين الذين يحتاجون إلى فهم احتياجات الناس وتفضيلاتهم.</p>
+   <h3>رؤيتنا</h3><p>أن نكون مساحة موثوقة يستطيع فيها الأفراد التعبير عن آرائهم، وتستفيد فيها المؤسسات من نتائج أبحاث أكثر قربًا من واقع الجمهور في مصر والعالم العربي، مع التوسع إلى أسواق أخرى مستقبلًا.</p>
+   <h3>رسالتنا</h3><p>تسهيل الوصول إلى آراء الجمهور بطريقة منظمة وعادلة، وتقديم تجربة تحترم وقت المشاركين وخصوصيتهم، وتوضح شروط المشاركة والمكافآت دون وعود مضللة.</p>
+   <h3>مبادئنا</h3><ul><li>الوضوح في شروط كل استطلاع والمكافأة المرتبطة به.</li><li>عدم فرض رسوم على المشاركين للتسجيل أو المشاركة.</li><li>مراجعة المشاركات قبل اعتماد المكافآت.</li><li>حماية البيانات وعدم مشاركة المعلومات الشخصية دون أساس واضح ومعلن.</li></ul>
+  </div>
+  <div class="policy-panel" id="privacyPanel">
+   <span class="pill">سياسة الخصوصية</span>
+   <h3>1. البيانات التي قد نجمعها</h3><p>قد نجمع بيانات الحساب مثل الاسم والبريد الإلكتروني ورقم الهاتف والدولة، وبيانات الملف الشخصي والإجابات التي تقدمها في الاستطلاعات، وسجلات الاستخدام والأمان اللازمة لتشغيل المنصة ومنع إساءة الاستخدام. لا تطلب المنصة بيانات لا تحتاج إليها دون سبب واضح.</p>
+   <h3>2. كيف نستخدم بياناتك</h3><p>نستخدم البيانات لإنشاء الحساب وإدارته، والتحقق من أهلية المشاركة، وعرض الاستطلاعات المناسبة، ومراجعة جودة الإجابات، وإدارة المكافآت وطلبات السحب، والرد على الدعم، وحماية المنصة من الاحتيال، وتحسين الخدمات وإعداد تقارير بحثية.</p>
+   <h3>3. مشاركة البيانات</h3><p>قد تتم مشاركة نتائج مجمعة أو مجهولة الهوية مع الشركة أو الباحث صاحب الاستطلاع. لا ينبغي إرسال بياناتك التعريفية المباشرة إلى العملاء إلا عند وجود ضرورة معلنة وموافقة أو أساس قانوني مناسب. وقد نستخدم مزودي خدمات تقنيين لتشغيل المنصة وفق ضوابط حماية مناسبة.</p>
+   <h3>4. ملفات تعريف الارتباط والتقنيات المشابهة</h3><p>قد تستخدم المنصة ملفات أو تقنيات ضرورية لتسجيل الدخول وحفظ التفضيلات وتحسين الأمان والأداء. ويمكن أن تتوقف بعض الوظائف إذا عُطلت هذه التقنيات.</p>
+   <h3>5. حماية البيانات والاحتفاظ بها</h3><p>نعمل على تطبيق تدابير تقنية وتنظيمية مناسبة لحماية البيانات من الوصول أو الاستخدام غير المصرح به. نحتفظ بالبيانات للمدة اللازمة للأغراض الموضحة أو للوفاء بالالتزامات القانونية، ثم نحذفها أو نزيل ما يحدد الهوية متى أمكن.</p>
+   <h3>6. حقوقك واختياراتك</h3><p>يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها، أو الاستفسار عن طريقة استخدامها، وفق القوانين المعمول بها ومتطلبات الاحتفاظ بالسجلات. وقد نحتاج للتحقق من هويتك قبل تنفيذ الطلب.</p>
+   <h3>7. خصوصية الأطفال</h3><p>المنصة غير موجهة للأطفال دون السن القانوني المسموح به للمشاركة في الدولة المعنية. وإذا تطلب استطلاع بحثي مشاركة فئة عمرية أصغر، فيجب تطبيق الموافقات والضوابط القانونية اللازمة قبل جمع أي بيانات.</p>
+   <h3>8. التعديلات والتواصل</h3><p>قد نحدّث هذه السياسة عند تطوير الخدمة أو تغير المتطلبات القانونية، وسنوضح تاريخ آخر تحديث عند نشر النسخة التشغيلية. للاستفسارات المتعلقة بالخصوصية، تواصل مع إدارة رأيك عبر بيانات الاتصال الرسمية المنشورة.</p>
+  </div>
+  <div class="policy-panel" id="termsPanel">
+   <span class="pill">شروط الاستخدام</span>
+   <h3>استخدام مسؤول</h3><ul><li>تقديم بيانات صحيحة ومحدثة وعدم انتحال شخصية الغير.</li><li>استخدام حساب واحد وعدم إنشاء حسابات متعددة للتحايل على شروط الاستطلاعات.</li><li>الإجابة بصدق وعدم استخدام برامج آلية أو وسائل تؤثر على نزاهة النتائج.</li><li>الالتزام بشروط الأهلية والمدة المحددة لكل استطلاع.</li><li>لا تُعتمد المكافأة إلا بعد التحقق من تمويل الاستطلاع وقبول المشاركة وفق قواعده.</li><li>لا يضمن التسجيل توفر استطلاعات بشكل دائم أو تحقيق دخل ثابت.</li><li>يحق للإدارة تعليق الحسابات أو رفض المشاركات المخالفة بعد المراجعة.</li></ul>
+   <h3>الشركات والباحثون</h3><p>تتواصل الشركات مع إدارة رأيك مباشرة لتحديد نطاق الدراسة والجمهور والميزانية والجدول الزمني. يتم تمويل الاستطلاع والتحقق من وصول المبلغ قبل نشره. وتُدار طلبات إيداع وسحب رصيد الشركات يدويًا من خلال الإدارة وفق اتفاق واضح وسجلات مالية.</p>
+  </div>
+  <div class="policy-panel" id="supportPanel">
+   <span class="pill">الدعم وآلية العمل</span>
+   <h3>كيف تعمل المنصة؟</h3><p>تتواصل الشركة مع الإدارة وتشرح هدف الدراسة والفئة المستهدفة. بعد الاتفاق على التكلفة والتفاصيل، تحول الشركة المبلغ إلى رقم المحفظة الرسمي، وتتحقق الإدارة من وصوله فعليًا. بعد ذلك يُجهز الاستطلاع ويُنشر للفئة المناسبة. تُراجع الإجابات، ثم تُعتمد المكافآت المؤهلة.</p>
+   <h3>إيداع وسحب الشركات</h3><p>الإيداع والسحب للشركات يتمان بتحويلات محفظة يدوية. لا يُضاف رصيد اعتمادًا على صورة إيصال فقط، بل بعد التأكد من وصول التحويل في حساب المحفظة. وطلبات السحب تخضع لمراجعة الرصيد والعمليات قبل تنفيذ التحويل.</p>
+   <h3>التواصل مع الإدارة</h3><p>الشركات والباحثون يتواصلون مع إدارة رأيك فقط من خلال بيانات الاتصال الرسمية التي ستعلنها المنصة. لا توجد بوابة ذاتية للشركات في هذه النسخة.</p>
+  </div>
+  <div class="notice">تنبيه قانوني: هذه صياغة تأسيسية عامة وليست استشارة قانونية أو ضمانًا للامتثال في كل دولة. قبل الإطلاق وجمع بيانات حقيقية أو استقبال أموال، يجب مراجعة السياسة والشروط بواسطة مختص قانوني، وتحديد اسم الجهة المشغلة ووسائل التواصل والعنوان وآليات الشكاوى والاحتفاظ بالبيانات.</div>
+ </div>
+ <div class="section-head"><h2>لوحة الإدارة التجريبية</h2></div>
+ <div class="card">
+  <p class="muted">إعدادات ظاهرة في الواجهة فقط. لا تستخدمها لإدارة أموال حقيقية؛ يلزم تسجيل دخول إداري آمن وصلاحيات على الخادم.</p>
+  <div class="form-grid" style="margin-top:14px">
+   <div class="field"><label>رقم محفظة الإيداع والسحب للشركات</label><input id="adminWallet" placeholder="أدخل رقم المحفظة"></div>
+   <div class="field"><label>رقم واتساب التواصل مع الإدارة</label><input id="adminContact" placeholder="أدخل رقم واتساب مع كود الدولة"></div>
+   <div class="field full"><button class="btn primary" id="saveAdmin" type="button">حفظ الإعدادات على هذا الجهاز</button></div>
+  </div>
+  <hr><h3>طلبات الشركات</h3><div class="empty" id="companyRequests">لا توجد طلبات محفوظة على هذا الجهاز.</div>
+ </div>
+</section>
+<div class="footer-note">© 2026 رأيك | RAYAK — جميع الحقوق محفوظة<br>نسخة واجهة تجريبية قبل الربط والإطلاق.</div>
+</main>
+
+<script>
+const pages=['home','login','signup','surveys','survey-details','wallet','referrals','profile','companies','about'];
+const drawer=document.getElementById('drawer'),backdrop=document.getElementById('backdrop');
+function openDrawer(){drawer.classList.add('open');backdrop.classList.add('show')}
+function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('show')}
+function showPage(name){
+ if(!pages.includes(name)) return;
+ pages.forEach(p=>document.getElementById('page-'+p).classList.toggle('active',p===name));
+ document.querySelectorAll('#drawerLinks button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ closeDrawer();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('menuOpen').onclick=openDrawer;
+document.getElementById('menuClose').onclick=closeDrawer;
+backdrop.onclick=closeDrawer;
+document.getElementById('quickProfile').onclick=()=>showPage('profile');
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showPage(b.dataset.go)}));
+const get=(k,d='')=>localStorage.getItem('rayak_'+k)??d;
+const set=(k,v)=>localStorage.setItem('rayak_'+k,v);
+function refresh(){
+ const balance=Number(get('demoBalance','0'));
+ document.getElementById('homeBalance').textContent=balance.toFixed(2)+' ج';
+ document.getElementById('walletBalance').textContent=balance.toFixed(2)+' ج';
+ document.getElementById('homeSurveys').textContent=get('demoSurveys','0');
+ document.getElementById('companyWalletDisplay').textContent=get('walletNumber','يُضاف رقم المحفظة قبل الإطلاق');
+ document.getElementById('adminWallet').value=get('walletNumber','');
+ document.getElementById('adminContact').value=get('contactNumber','');
+}
+document.getElementById('signupForm').addEventListener('submit',e=>{e.preventDefault();alert('تم التحقق من النموذج تجريبيًا فقط. اربط Supabase لتفعيل إنشاء الحسابات.');});
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();alert('تسجيل الدخول غير مفعل قبل ربط نظام المصادقة.');});
+document.getElementById('surveyForm').addEventListener('submit',e=>{e.preventDefault();set('demoSurveys',String(Number(get('demoSurveys','0'))+1));refresh();alert('تم تسجيل المشاركة محليًا كتجربة فقط. لا توجد مكافأة مالية لأن الاستطلاع غير ممول.');});
+document.getElementById('participantWithdraw').addEventListener('submit',e=>{e.preventDefault();alert('تم اختبار النموذج فقط. لا يتم إرسال طلب حقيقي أو تنفيذ تحويل.');});
+document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();alert('حفظ تجريبي على الواجهة فقط.');});
+document.getElementById('companyContact').addEventListener('submit',e=>{e.preventDefault();alert('النموذج جاهز للربط، لكنه لا يرسل بيانات إلى الإدارة قبل إعداد خدمة استقبال آمنة.');});
+document.getElementById('copyRef').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('refLink').value);alert('تم النسخ');}catch{alert('انسخ النص يدويًا.');}});
+document.getElementById('saveAdmin').addEventListener('click',()=>{set('walletNumber',document.getElementById('adminWallet').value.trim());set('contactNumber',document.getElementById('adminContact').value.trim());refresh();alert('تم حفظ الإعدادات على هذا الجهاز فقط.');});
+
+document.querySelectorAll('[data-policy]').forEach(tab=>tab.addEventListener('click',()=>{
+ const target=tab.dataset.policy;
+ document.querySelectorAll('[data-policy]').forEach(x=>x.classList.toggle('active',x===tab));
+ document.querySelectorAll('.policy-panel').forEach(panel=>panel.classList.toggle('active',panel.id===target));
+}));
+
+refresh();
+</script>
+</body>
+</html>
