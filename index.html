@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#101a35">
 <meta name="description" content="رأيك منصة استطلاعات رأي تربط المشاركين بالشركات والباحثين.">
 <title>رأيك | RAYAK</title>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 <style>
+
 :root{
  --navy:#101a35;--navy2:#172747;--teal:#16b8a6;--teal2:#0f9488;
  --gold:#d9b56d;--bg:#f4f7fb;--card:#fff;--text:#172238;--muted:#718096;
@@ -77,6 +79,34 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .policy-panel h3{margin:18px 0 7px}.policy-panel p,.policy-panel li{font-size:13px;line-height:2;color:var(--muted)}
 @media(max-width:700px){.home-hero{grid-template-columns:1fr}.hero-visual{min-height:180px}.hero-orbit{width:165px;height:165px}.hero-bubble{width:95px;height:95px;font-size:45px}.home-trust{grid-template-columns:1fr}.home-cta{align-items:flex-start;flex-direction:column}}
 
+
+/* إضافات على التصميم الأصلي فقط (لا تغيّر أي شكل موجود) */
+.hidden{display:none !important}
+.msg{font-size:12px;line-height:1.9;margin-top:12px;display:none}
+.msg.show{display:block}
+.msg.ok{color:#087e75;background:#e9f8f6;border:1px solid #bfe9e4;border-radius:11px;padding:11px 13px}
+.msg.err{color:#a13a36;background:#fff0ef;border:1px solid #f3cfcc;border-radius:11px;padding:11px 13px}
+.msg.info{color:#4a5568;background:#f6f8fb;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.badge{display:inline-block;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#eef2f7;color:#4a5568}
+.badge.ok{background:#e9f8f6;color:#087e75}
+.badge.warn{background:#fff8e8;color:#8a6a22}
+.badge.err{background:#fff0ef;color:#a13a36}
+.badge.info{background:#eaf1ff;color:#33518a}
+.admin-panel.hidden{display:none}
+.admin-panel{margin-top:4px}
+.list-row .row-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.list-row.stack{align-items:flex-start;flex-direction:column}
+.list-row .grow{flex:1;min-width:0}
+.btn.sm{padding:8px 11px;font-size:12px;border-radius:9px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;box-shadow:0 12px 30px #101a3540;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:#a13a36}
+.toast.ok{background:#0f9488}
+.q-block{border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:12px;background:#fff}
+.q-block label.q-label{display:block;font-size:13px;font-weight:700;color:#3c4a61;margin-bottom:9px}
+.q-block .opt{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);padding:6px 0}
+.q-block .opt input{width:auto}
+.spinner{color:var(--muted);font-size:13px;padding:14px 0}
 </style>
 </head>
 <body>
@@ -90,15 +120,16 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
  <div class="drawer-head"><div class="brand"><div class="brand-mark">ر</div><div>رأيك <small>القائمة الرئيسية</small></div></div><button class="icon-btn" id="menuClose">×</button></div>
  <nav class="drawer-links" id="drawerLinks">
   <button data-page="home" class="active">⌂　 الرئيسية</button>
-  <button data-page="login">↪　 تسجيل الدخول</button>
-  <button data-page="signup">＋　 إنشاء حساب</button>
+  <button data-page="login" data-auth="out">↪　 تسجيل الدخول</button>
+  <button data-page="signup" data-auth="out">＋　 إنشاء حساب</button>
   <button data-page="surveys">▤　 الاستطلاعات</button>
   <button data-page="survey-details">☷　 تفاصيل الاستطلاع</button>
-  <button data-page="wallet">◈　 الأرباح والمحفظة</button>
-  <button data-page="referrals">♧　 الإحالات</button>
-  <button data-page="profile">♙　 الملف الشخصي والإعدادات</button>
+  <button data-page="wallet" data-auth="in">◈　 الأرباح والمحفظة</button>
+  <button data-page="referrals" data-auth="in">♧　 الإحالات</button>
+  <button data-page="profile" data-auth="in">♙　 الملف الشخصي والإعدادات</button>
   <button data-page="companies">▣　 الشركات والباحثون</button>
   <button data-page="about">ⓘ　 الإدارة ومن نحن والدعم</button>
+  <button data-page="admin" id="navAdmin" class="hidden">⚙　 لوحة الإدارة</button>
  </nav>
  <div class="drawer-note">التنقل بين الصفحات من هذه القائمة فقط. لا توجد قائمة سفلية.</div>
 </aside>
@@ -111,8 +142,8 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
    <h1>صوتك مهم...<br><em>ورأيك يصنع فرقًا.</em></h1>
    <p>شارك رأيك في استطلاعات متنوعة، وساعد الشركات والباحثين على فهم الناس بصورة أفضل. شارك بوقتك ورأيك، واحصل على مكافآت عند قبول مشاركتك في الاستطلاعات الممولة.</p>
    <div class="hero-actions">
-    <button class="btn primary" data-go="signup">ابدأ مجانًا الآن ←</button>
-    <button class="btn light" data-go="surveys">اكتشف الاستطلاعات</button>
+    <button class="btn primary" data-go="signup" data-auth="out">ابدأ مجانًا الآن ←</button>
+    <button class="btn primary" data-go="surveys">اكتشف الاستطلاعات</button>
    </div>
    <div class="home-trust">
     <div class="trust-item">✓ التسجيل مجاني<br>بدون رسوم اشتراك</div>
@@ -146,7 +177,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 
  <div class="home-cta">
   <div><h2>جاهز تشاركنا رأيك؟</h2><p>ابدأ بإنشاء حساب مجاني، وتابع الاستطلاعات التي تناسبك عند توفرها.</p></div>
-  <button class="btn primary" data-go="signup">إنشاء حساب مجاني</button>
+  <button class="btn primary" data-go="signup" data-auth="out">إنشاء حساب مجاني</button>
  </div>
 
  <div class="home-section">
@@ -156,132 +187,149 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
    <div class="card"><h3>هل كل استطلاع يضمن مكافأة؟</h3><p>المكافأة تُعرض حسب شروط الاستطلاع، ولا تُعتمد إلا بعد إكمال المشاركة ومراجعتها.</p></div>
   </div>
  </div>
- <div class="notice">ملاحظة: هذه نسخة تجريبية للواجهة. الاستطلاعات والأرصدة والمكافآت المعروضة ليست معاملات مالية حقيقية قبل تشغيل النظام وربطه بالخادم.</div>
+ <div class="notice" id="dbNotice"></div>
 </section>
 
 <section class="page" id="page-login">
  <div class="kicker">مرحبًا بعودتك</div><h1 class="page-title">تسجيل الدخول</h1><p class="page-intro">ادخل إلى حسابك لمتابعة الاستطلاعات والمكافآت.</p>
  <div class="card">
-  <form id="loginForm" class="form-grid">
-   <div class="field full"><label>البريد الإلكتروني</label><input type="email" required placeholder="name@example.com"></div>
-   <div class="field full"><label>كلمة المرور</label><input type="password" required minlength="6" placeholder="••••••••"></div>
-   <div class="field full"><button class="btn primary" type="submit">دخول</button></div>
+  <form id="loginForm" class="form-grid" novalidate>
+   <div class="field full"><label for="loginEmail">البريد الإلكتروني</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+   <div class="field full"><label for="loginPassword">كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••"></div>
+   <div class="field full"><button class="btn primary" type="submit" id="loginSubmit">دخول</button></div>
   </form>
-  <p class="muted" style="margin-top:15px">ليس لديك حساب؟ <a href="#" data-go="signup">أنشئ حسابًا جديدًا</a></p>
-  <div class="notice">تسجيل الدخول هنا تجريبي فقط؛ يلزم ربط Supabase Auth قبل استقبال حسابات حقيقية.</div>
+  <div class="msg" id="loginMsg"></div>
+  <p class="muted" style="margin-top:15px">ليس لديك حساب؟ <a href="#signup" data-go="signup">أنشئ حسابًا جديدًا</a></p>
  </div>
 </section>
 
 <section class="page" id="page-signup">
  <div class="kicker">انضم إلى رأيك</div><h1 class="page-title">إنشاء حساب جديد</h1><p class="page-intro">التسجيل والمشاركة مجانيان تمامًا. لا تطلب المنصة من المشاركين دفع أي رسوم.</p>
  <div class="card">
-  <form id="signupForm" class="form-grid">
-   <div class="field"><label>الاسم بالكامل</label><input required id="regName" placeholder="اسمك"></div>
-   <div class="field"><label>الدولة</label><select required><option value="">اختر الدولة</option><option>مصر</option><option>السعودية</option><option>الإمارات</option><option>الأردن</option><option>المغرب</option><option>دولة أخرى</option></select></div>
-   <div class="field"><label>البريد الإلكتروني</label><input type="email" required placeholder="name@example.com"></div>
-   <div class="field"><label>رقم الهاتف</label><input type="tel" required placeholder="رقم الهاتف"></div>
-   <div class="field"><label>كلمة المرور</label><input type="password" required minlength="6"></div>
-   <div class="field"><label>تأكيد كلمة المرور</label><input type="password" required minlength="6"></div>
-   <div class="field full"><label><input type="checkbox" required style="width:auto"> أوافق على شروط الاستخدام وسياسة الخصوصية.</label></div>
-   <div class="field full"><button class="btn primary" type="submit">إنشاء الحساب</button></div>
+  <form id="signupForm" class="form-grid" novalidate>
+   <div class="field"><label for="regName">الاسم بالكامل</label><input id="regName" required placeholder="اسمك" autocomplete="name"></div>
+   <div class="field"><label for="regCountry">الدولة</label><select id="regCountry" required><option value="">اختر الدولة</option><option>مصر</option><option>السعودية</option><option>الإمارات</option><option>الأردن</option><option>المغرب</option><option>دولة أخرى</option></select></div>
+   <div class="field"><label for="regEmail">البريد الإلكتروني</label><input id="regEmail" type="email" required placeholder="name@example.com" autocomplete="email"></div>
+   <div class="field"><label for="regPhone">رقم الهاتف</label><input id="regPhone" type="tel" required placeholder="01xxxxxxxxx" autocomplete="tel"></div>
+   <div class="field"><label for="regPassword">كلمة المرور</label><input id="regPassword" type="password" required minlength="6" placeholder="6 أحرف على الأقل" autocomplete="new-password"></div>
+   <div class="field"><label for="regPassword2">تأكيد كلمة المرور</label><input id="regPassword2" type="password" required minlength="6" placeholder="أعد كتابة كلمة المرور" autocomplete="new-password"></div>
+   <div class="field full"><label for="regRef">كود الدعوة (اختياري)</label><input id="regRef" placeholder="مثال: K7QM2X9B"></div>
+   <div class="field full"><label><input id="regTerms" type="checkbox" required style="width:auto"> أوافق على شروط الاستخدام وسياسة الخصوصية.</label></div>
+   <div class="field full"><button class="btn primary" type="submit" id="signupSubmit">إنشاء الحساب</button></div>
   </form>
-  <div class="notice">النموذج للعرض فقط ولا ينشئ حسابًا حقيقيًا قبل ربط نظام تسجيل آمن بالخادم.</div>
+  <div class="msg" id="signupMsg"></div>
  </div>
 </section>
 
 <section class="page" id="page-surveys">
- <div class="kicker">فرص المشاركة</div><h1 class="page-title">الاستطلاعات المتاحة</h1><p class="page-intro">تظهر الاستطلاعات الفعلية هنا بعد إضافتها واعتماد تمويلها من الإدارة.</p>
- <div class="grid two">
-  <div class="card"><h3>استطلاع تجريبي عن عادات التسوق</h3><p>نموذج توضيحي فقط · 5 دقائق · مكافأة افتراضية 5 جنيهات</p><div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><span class="pill">تجريبي غير ممول</span><button class="btn primary" data-go="survey-details">عرض التفاصيل</button></div></div>
-  <div class="card"><h3>استطلاع تجريبي عن استخدام التطبيقات</h3><p>نموذج توضيحي فقط · 7 دقائق · مكافأة افتراضية 7 جنيهات</p><div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><span class="pill">تجريبي غير ممول</span><button class="btn primary" data-go="survey-details">عرض التفاصيل</button></div></div>
- </div>
- <div class="notice">لن تُحتسب مكافأة لأي مشاركة إلا إذا كان الاستطلاع ممولًا، وكانت الإجابات مكتملة واجتازت المراجعة. لا تعتبر الأمثلة المعروضة فرص ربح حقيقية.</div>
+ <div class="kicker">فرص المشاركة</div><h1 class="page-title">الاستطلاعات المتاحة</h1><p class="page-intro">الاستطلاعات المنشورة والمنشورة الممولة فقط تظهر هنا، وتُقرأ مباشرة من قاعدة البيانات.</p>
+ <div class="grid two" id="surveysList"></div>
+ <div class="empty" id="surveysEmpty">لا توجد استطلاعات منشورة حاليًا. تابع هذه الصفحة عند إضافة استطلاعات جديدة.</div>
+ <div class="notice">لن تُحتسب مكافأة لأي مشاركة إلا إذا كان الاستطلاع ممولًا، وكانت الإجابات مكتملة واعتمدتها الإدارة بعد المراجعة.</div>
 </section>
 
 <section class="page" id="page-survey-details">
- <div class="kicker">صفحة المشاركة</div><h1 class="page-title">تفاصيل الاستطلاع</h1><p class="page-intro">اقرأ الشروط قبل البدء. المشاركة التجريبية التالية لا تُضيف أموالًا إلى حسابك.</p>
- <div class="card">
-  <span class="pill">مثال توضيحي</span><h2 style="font-size:19px">عادات التسوق والشراء عبر الإنترنت</h2>
-  <p class="muted">المدة المتوقعة: 5 دقائق · المكافأة الافتراضية: 5 جنيهات · الحالة: غير ممول</p><hr>
-  <form id="surveyForm">
-   <div class="field"><label>1. كم مرة تتسوق عبر الإنترنت؟</label><select required><option value="">اختر إجابة</option><option>يوميًا</option><option>أسبوعيًا</option><option>شهريًا</option><option>نادرًا</option></select></div>
-   <div class="field" style="margin-top:14px"><label>2. ما العامل الأهم عند الشراء؟</label><select required><option value="">اختر إجابة</option><option>السعر</option><option>الجودة</option><option>سرعة التوصيل</option><option>التقييمات</option></select></div>
-   <div class="field" style="margin-top:14px"><label>3. اكتب اقتراحًا لتحسين تجربة التسوق (اختياري)</label><textarea placeholder="اكتب رأيك..."></textarea></div>
-   <div class="form-actions"><button class="btn primary" type="submit">إرسال المشاركة التجريبية</button><button class="btn outline" type="button" data-go="surveys">رجوع للاستطلاعات</button></div>
-  </form>
- </div>
+ <div class="kicker">صفحة المشاركة</div><h1 class="page-title">تفاصيل الاستطلاع</h1><p class="page-intro">اقرأ الشروط قبل البدء. تُقبل مشاركة واحدة لكل مستخدم في كل استطلاع.</p>
+ <div class="card" id="surveyDetail"><div class="empty">جارٍ تحميل الاستطلاع...</div></div>
 </section>
 
 <section class="page" id="page-wallet">
- <div class="kicker">الرصيد والمكافآت</div><h1 class="page-title">الأرباح والمحفظة</h1><p class="page-intro">تابع رصيدك وطلبات السحب. الأرقام في هذه النسخة تجريبية ولا تمثل مستحقات مالية.</p>
+ <div class="kicker">الرصيد والمكافآت</div><h1 class="page-title">الأرباح والمحفظة</h1><p class="page-intro">تابع رصيدك وطلبات السحب. الأرقام تُقرأ من حسابك في قاعدة البيانات.</p>
  <div class="grid">
-  <div class="card"><div class="stat" id="walletBalance">0.00 ج</div><div class="stat-label">الرصيد المتاح التجريبي</div></div>
-  <div class="card"><div class="stat">0.00 ج</div><div class="stat-label">قيد المراجعة</div></div>
-  <div class="card"><div class="stat">100 ج</div><div class="stat-label">الحد الأدنى لطلب السحب</div></div>
+  <div class="card"><div class="stat" id="walletBalance">—</div><div class="stat-label">الرصيد المتاح</div></div>
+  <div class="card"><div class="stat" id="walletPending">—</div><div class="stat-label">قيد المراجعة (مجمّد)</div></div>
+  <div class="card"><div class="stat" id="walletMin">—</div><div class="stat-label">الحد الأدنى لطلب السحب</div></div>
  </div>
  <div class="section-head"><h2>طلب سحب مكافآتك</h2></div>
  <div class="card">
-  <form id="participantWithdraw" class="form-grid">
-   <div class="field"><label>المبلغ المطلوب (جنيه)</label><input type="number" min="100" required placeholder="100"></div>
-   <div class="field"><label>وسيلة الاستلام</label><select required><option value="">اختر الوسيلة</option><option>محفظة إلكترونية</option><option>وسيلة أخرى (تحددها الإدارة)</option></select></div>
-   <div class="field full"><label>رقم المحفظة</label><input type="tel" required placeholder="01xxxxxxxxx"></div>
-   <div class="field full"><button class="btn primary" type="submit">إرسال طلب السحب التجريبي</button></div>
+  <form id="withdrawForm" class="form-grid" novalidate>
+   <div class="field"><label for="withdrawAmount">المبلغ المطلوب (جنيه)</label><input id="withdrawAmount" type="number" min="1" step="1" required placeholder="100"></div>
+   <div class="field"><label for="withdrawMethod">وسيلة الاستلام</label><select id="withdrawMethod" required><option value="">اختر الوسيلة</option><option value="wallet">محفظة إلكترونية</option><option value="bank">حساب بنكي</option><option value="other">وسيلة أخرى (تحددها الإدارة)</option></select></div>
+   <div class="field full"><label for="withdrawAccount">رقم المحفظة أو بيانات الحساب</label><input id="withdrawAccount" type="text" required placeholder="01xxxxxxxxx أو رقم الحساب"></div>
+   <div class="field full"><button class="btn primary" type="submit" id="withdrawSubmit">إرسال طلب السحب</button></div>
   </form>
-  <div class="notice">طلب السحب في هذه الواجهة لا ينفذ تحويلًا. عند الإطلاق، تتم مراجعة الطلبات وصرف المكافآت من خلال الإدارة بعد التحقق من الرصيد والهوية وبيانات المحفظة.</div>
+  <div class="msg" id="withdrawMsg"></div>
+  <div class="notice">يُخصم المبلغ من رصيدك المتاح فور إرسال الطلب ويبقى مجمّدًا حتى تعتمده الإدارة وتنفّذ التحويل. إذا رُفض الطلب يعود المبلغ إلى رصيدك المتاح.</div>
  </div>
- <div class="section-head"><h2>سجل العمليات</h2></div><div class="empty">لا توجد عمليات مسجلة حتى الآن.</div>
+ <div class="section-head"><h2>طلبات السحب</h2></div>
+ <div class="list" id="withdrawList"></div>
+ <div class="empty" id="withdrawEmpty">لا توجد طلبات سحب.</div>
+ <div class="section-head"><h2>سجل العمليات</h2></div>
+ <div class="list" id="txList"></div>
+ <div class="empty" id="txEmpty">لا توجد عمليات مسجلة حتى الآن.</div>
 </section>
 
 <section class="page" id="page-referrals">
- <div class="kicker">ادعُ أصدقاءك</div><h1 class="page-title">نظام الإحالات</h1><p class="page-intro">شارك رابط الدعوة الخاص بك. أي مكافآت إحالة مستقبلية تخضع لشروط معلنة ومراجعة تمنع الحسابات الوهمية.</p>
+ <div class="kicker">ادعُ أصدقاءك</div><h1 class="page-title">نظام الإحالات</h1><p class="page-intro">شارك رابط الدعوة الخاص بك. تُصرف مكافأة الإحالة مرة واحدة، وبعد أول مشاركة معتمدة لصديقك.</p>
  <div class="card">
   <h3>رابط الإحالة الخاص بك</h3>
-  <div style="display:flex;gap:8px;margin-top:12px"><input id="refLink" readonly value="سيظهر رابطك بعد إنشاء حساب فعلي" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:12px"><button class="btn primary" id="copyRef">نسخ</button></div>
-  <div class="grid" style="margin-top:18px"><div><div class="stat">0</div><div class="stat-label">دعوات مسجلة</div></div><div><div class="stat">0.00 ج</div><div class="stat-label">مكافآت إحالة</div></div></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><input id="refLink" readonly value="سيظهر رابطك بعد تسجيل الدخول" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:12px"><button class="btn primary" id="copyRef" type="button">نسخ</button></div>
+  <div class="grid" style="margin-top:18px"><div><div class="stat" id="refCount">0</div><div class="stat-label">دعوات مسجلة</div></div><div><div class="stat" id="refBonus">0.00 ج</div><div class="stat-label">مكافآت إحالة معتمدة</div></div></div>
  </div>
- <div class="notice">لا توجد مكافأة إحالة مفعلة في النسخة الحالية. لا يتم دفع مكافآت لمجرد التسجيل؛ يجب تطبيق شروط مكافحة الاحتيال واعتمادها من الإدارة.</div>
+ <div class="notice" id="refNote">تُحتسب المكافأة بعد أول مشاركة معتمدة للمستخدم المدعو، ولا تُحتسب عند التسجيل فقط. الإحالة الذاتية والحسابات المكررة مرفوضة من قاعدة البيانات.</div>
+ <div class="list" id="refList"></div>
+ <div class="empty" id="refEmpty">لا توجد إحالات بعد. شارك رابطك للبدء.</div>
 </section>
 
 <section class="page" id="page-profile">
- <div class="kicker">بياناتك وتفضيلاتك</div><h1 class="page-title">الملف الشخصي والإعدادات</h1><p class="page-intro">راجع بيانات حسابك وإعدادات الأمان والإشعارات.</p>
+ <div class="kicker">بياناتك وتفضيلاتك</div><h1 class="page-title">الملف الشخصي والإعدادات</h1><p class="page-intro">راجع بيانات حسابك وإعدادات الأمان.</p>
  <div class="card">
-  <form id="profileForm" class="form-grid">
-   <div class="field"><label>الاسم</label><input id="profileName" placeholder="لم يتم تسجيل الدخول"></div>
-   <div class="field"><label>البريد الإلكتروني</label><input type="email" placeholder="name@example.com"></div>
-   <div class="field"><label>الدولة</label><select><option>مصر</option><option>السعودية</option><option>الإمارات</option><option>دولة أخرى</option></select></div>
-   <div class="field"><label>اللغة</label><select><option>العربية</option><option>English</option></select></div>
-   <div class="field full"><label><input type="checkbox" checked style="width:auto"> استقبال تنبيهات الاستطلاعات الجديدة</label></div>
-   <div class="field full"><button class="btn primary" type="submit">حفظ التعديلات التجريبية</button></div>
+  <form id="profileForm" class="form-grid" novalidate>
+   <div class="field"><label for="profileName">الاسم</label><input id="profileName" placeholder="اسمك"></div>
+   <div class="field"><label for="profileEmail">البريد الإلكتروني</label><input id="profileEmail" type="email" readonly placeholder="name@example.com"></div>
+   <div class="field"><label for="profileCountry">الدولة</label><select id="profileCountry"><option value="">اختر الدولة</option><option>مصر</option><option>السعودية</option><option>الإمارات</option><option>الأردن</option><option>المغرب</option><option>دولة أخرى</option></select></div>
+   <div class="field"><label for="profilePhone">رقم الهاتف</label><input id="profilePhone" type="tel" placeholder="01xxxxxxxxx"></div>
+   <div class="field"><label for="profileLocale">اللغة</label><select id="profileLocale"><option value="ar">العربية</option><option value="en">English</option></select></div>
+   <div class="field full"><label><input id="profileNotify" type="checkbox" checked style="width:auto"> استقبال تنبيهات الاستطلاعات الجديدة</label></div>
+   <div class="field full"><button class="btn primary" type="submit" id="profileSubmit">حفظ التعديلات</button></div>
   </form>
+  <div class="msg" id="profileMsg"></div>
  </div>
- <div class="section-head"><h2>الأمان</h2></div><div class="card"><p class="muted">تغيير كلمة المرور، تأكيد البريد، والتحقق من رقم الهاتف يجب تنفيذها من خلال نظام مصادقة آمن متصل بالخادم.</p></div>
+ <div class="section-head"><h2>الأمان</h2></div>
+ <div class="card">
+  <p class="muted">تغيير كلمة المرور يتم عبر رابط يُرسل إلى بريدك من نظام المصادقة، وتأكيد البريد يُدار من Supabase Auth.</p>
+  <div class="form-actions">
+   <button class="btn outline" type="button" id="resetPassword">إرسال رابط تغيير كلمة المرور</button>
+   <button class="btn danger" type="button" id="signOut">تسجيل الخروج</button>
+  </div>
+  <div class="msg" id="securityMsg"></div>
+ </div>
+ <div class="card hidden" id="recoveryBox" style="margin-top:14px">
+  <h3>تعيين كلمة مرور جديدة</h3>
+  <p class="muted">وصلت من رابط تغيير كلمة المرور. اكتب كلمة المرور الجديدة ثم احفظ.</p>
+  <div class="field" style="margin-top:12px"><label for="newPassword">كلمة المرور الجديدة</label><input id="newPassword" type="password" minlength="6" autocomplete="new-password" placeholder="6 أحرف على الأقل"></div>
+  <div class="form-actions"><button class="btn primary" type="button" id="saveNewPassword">حفظ كلمة المرور</button></div>
+  <div class="msg" id="recoveryMsg"></div>
+ </div>
 </section>
 
 <section class="page" id="page-companies">
- <div class="kicker">للشركات والباحثين</div><h1 class="page-title">الشركات والباحثون</h1><p class="page-intro">الشركات لا تنشئ حملاتها بنفسها من الموقع في هذه المرحلة. التواصل والاتفاق وإدارة الاستطلاعات يتم مع إدارة رأيك مباشرة.</p>
+ <div class="kicker">للشركات والباحثين</div><h1 class="page-title">الشركات والباحثون</h1><p class="page-intro">الشركات لا تنشئ حملاتها بنفسها من الموقع. يُرسل الطلب إلى إدارة رأيك وتُدار التفاصيل مباشرة.</p>
  <div class="grid two">
   <div class="card"><h3>اطلب استطلاع رأي</h3><p>أرسل نبذة عن شركتك والجمهور المستهدف وعدد المشاركين المطلوب، وسيتواصل معك فريق رأيك لمناقشة التفاصيل والتكلفة.</p></div>
   <div class="card"><h3>إيداع رصيد للشركات</h3><p>تحويل يدوي إلى رقم المحفظة الرسمي للمنصة، ثم إرسال إثبات التحويل. تتم إضافة الرصيد بعد التحقق الفعلي من وصوله.</p></div>
  </div>
  <div class="section-head"><h2>التواصل مع إدارة رأيك فقط</h2></div>
  <div class="card">
-  <form id="companyContact" class="form-grid">
-   <div class="field"><label>اسم الشركة</label><input required placeholder="اسم الشركة أو المؤسسة"></div>
-   <div class="field"><label>اسم مسؤول التواصل</label><input required placeholder="الاسم"></div>
-   <div class="field"><label>البريد الإلكتروني</label><input type="email" required placeholder="business@example.com"></div>
-   <div class="field"><label>رقم الهاتف</label><input type="tel" required placeholder="رقم التواصل"></div>
-   <div class="field"><label>نوع الطلب</label><select required><option value="">اختر</option><option>طلب إنشاء استطلاع</option><option>استفسار عن الأسعار</option><option>إيداع رصيد</option><option>طلب سحب رصيد</option><option>شراكة أو تعاون</option><option>استفسار آخر</option></select></div>
-   <div class="field"><label>الميزانية التقديرية (اختياري)</label><input type="number" min="0" placeholder="بالجنيه المصري"></div>
-   <div class="field full"><label>تفاصيل الطلب</label><textarea required placeholder="اكتب تفاصيل طلبك..."></textarea></div>
-   <div class="field full"><button class="btn primary" type="submit">إرسال طلب التواصل</button></div>
+  <form id="companyContact" class="form-grid" novalidate>
+   <div class="field"><label for="coCompany">اسم الشركة</label><input id="coCompany" required placeholder="اسم الشركة أو المؤسسة"></div>
+   <div class="field"><label for="coContact">اسم مسؤول التواصل</label><input id="coContact" required placeholder="الاسم"></div>
+   <div class="field"><label for="coEmail">البريد الإلكتروني</label><input id="coEmail" type="email" required placeholder="business@example.com"></div>
+   <div class="field"><label for="coPhone">رقم الهاتف</label><input id="coPhone" type="tel" placeholder="رقم التواصل"></div>
+   <div class="field"><label for="coType">نوع الطلب</label><select id="coType" required><option value="">اختر</option><option value="survey_request">طلب إنشاء استطلاع</option><option value="pricing">استفسار عن الأسعار</option><option value="deposit">إيداع رصيد</option><option value="withdrawal">طلب سحب رصيد</option><option value="partnership">شراكة أو تعاون</option><option value="other">استفسار آخر</option></select></div>
+   <div class="field"><label for="coBudget">الميزانية التقديرية (اختياري)</label><input id="coBudget" type="number" min="0" placeholder="بالجنيه المصري"></div>
+   <div class="field full"><label for="coDetails">تفاصيل الطلب</label><textarea id="coDetails" required placeholder="اكتب تفاصيل طلبك..."></textarea></div>
+   <div class="field full"><button class="btn primary" type="submit" id="coSubmit">إرسال طلب التواصل</button></div>
   </form>
-  <div class="notice">النموذج يعرض آلية التواصل فقط. لن يصل الطلب للإدارة فعليًا إلا بعد ربطه بخادم أو بريد/نظام استقبال موثوق.</div>
+  <div class="msg" id="coMsg"></div>
+  <div class="notice">يُحفظ الطلب في قاعدة البيانات ويقرأه المشرفون فقط. لا يمكن لأي شركة أخرى رؤية طلبك.</div>
  </div>
  <div class="section-head"><h2>بيانات التحويل للشركات</h2></div>
  <div class="card">
-  <p class="muted">رقم المحفظة الرسمي للإيداع:</p><h3 id="companyWalletDisplay" style="font-size:21px;letter-spacing:1px">يُضاف رقم المحفظة قبل الإطلاق</h3>
+  <p class="muted">رقم المحفظة الرسمي للإيداع:</p><h3 id="companyWalletDisplay" style="font-size:21px;letter-spacing:1px">—</h3>
   <p class="muted">اسم المستفيد: إدارة رأيك | RAYAK</p>
   <p class="muted">بعد التحويل، أرسل صورة الإيصال ورقم العملية إلى إدارة المنصة فقط. لا تعتبر لقطة الشاشة وحدها تأكيدًا لوصول الأموال.</p>
+  <p class="muted">واتساب الإدارة: <span id="companyWhatsapp">—</span></p>
  </div>
 </section>
 
@@ -326,64 +374,127 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
   </div>
   <div class="notice">تنبيه قانوني: هذه صياغة تأسيسية عامة وليست استشارة قانونية أو ضمانًا للامتثال في كل دولة. قبل الإطلاق وجمع بيانات حقيقية أو استقبال أموال، يجب مراجعة السياسة والشروط بواسطة مختص قانوني، وتحديد اسم الجهة المشغلة ووسائل التواصل والعنوان وآليات الشكاوى والاحتفاظ بالبيانات.</div>
  </div>
- <div class="section-head"><h2>لوحة الإدارة التجريبية</h2></div>
+ <div class="section-head"><h2>لوحة الإدارة</h2></div>
  <div class="card">
-  <p class="muted">إعدادات ظاهرة في الواجهة فقط. لا تستخدمها لإدارة أموال حقيقية؛ يلزم تسجيل دخول إداري آمن وصلاحيات على الخادم.</p>
-  <div class="form-grid" style="margin-top:14px">
-   <div class="field"><label>رقم محفظة الإيداع والسحب للشركات</label><input id="adminWallet" placeholder="أدخل رقم المحفظة"></div>
-   <div class="field"><label>رقم واتساب التواصل مع الإدارة</label><input id="adminContact" placeholder="أدخل رقم واتساب مع كود الدولة"></div>
-   <div class="field full"><button class="btn primary" id="saveAdmin" type="button">حفظ الإعدادات على هذا الجهاز</button></div>
-  </div>
-  <hr><h3>طلبات الشركات</h3><div class="empty" id="companyRequests">لا توجد طلبات محفوظة على هذا الجهاز.</div>
+  <p class="muted">لوحة الإدارة مخصصة للمشرفين فقط. البيانات التي تعرضها تأتي من قاعدة البيانات، وقاعدة البيانات نفسها تمنع أي مستخدم آخر من قراءتها أو تعديلها.</p>
+  <div class="form-actions"><button class="btn primary" data-go="admin" id="adminEntryBtn">فتح لوحة الإدارة</button></div>
+  <p class="muted" id="adminEntryNote" style="margin-top:12px">إن لم يكن حسابك مشرفًا فلن تُعرض أي بيانات إدارية.</p>
  </div>
 </section>
-<div class="footer-note">© 2026 رأيك | RAYAK — جميع الحقوق محفوظة<br>نسخة واجهة تجريبية قبل الربط والإطلاق.</div>
+
+<section class="page" id="page-admin">
+ <div class="kicker">إدارة المنصة</div><h1 class="page-title">لوحة الإدارة</h1><p class="page-intro">كل ما هنا محمي بقاعدة البيانات: السياسات (RLS) والدوال هي التي تمنع غير المشرفين، وليس إخفاء عناصر في الصفحة.</p>
+ <div class="card" id="adminGate"><div class="empty">جارٍ التحقق من صلاحية الدخول...</div></div>
+ <div id="adminBody" class="hidden">
+  <div class="policy-tabs" id="adminTabs">
+   <button class="active" data-atab="users">المستخدمون</button>
+   <button data-atab="surveys">الاستطلاعات</button>
+   <button data-atab="responses">المشاركات</button>
+   <button data-atab="withdrawals">طلبات السحب</button>
+   <button data-atab="partners">طلبات الشركات</button>
+   <button data-atab="settings">الإعدادات</button>
+  </div>
+
+  <div class="admin-panel" id="adminPanel-users">
+   <div class="card">
+    <h3>المستخدمون</h3>
+    <div class="field" style="margin-top:10px"><input id="adminUserSearch" placeholder="بحث بالاسم أو البريد..."></div>
+    <div class="list" id="adminUsersList" style="margin-top:12px"></div>
+    <div class="empty" id="adminUsersEmpty">لا يوجد مستخدمون بعد.</div>
+   </div>
+   <div class="card" style="margin-top:14px">
+    <h3>تعديل رصيد مستخدم</h3>
+    <p class="muted">كل تعديل يُسجَّل في دفتر الحركات مع السبب واسم المشرف.</p>
+    <div class="form-grid" style="margin-top:12px">
+     <div class="field"><label for="adjUser">المستخدم</label><select id="adjUser"></select></div>
+     <div class="field"><label for="adjAmount">المبلغ بالجنيه (سالب للخصم)</label><input id="adjAmount" type="number" step="1" placeholder="100"></div>
+     <div class="field full"><label for="adjReason">السبب (إلزامي)</label><input id="adjReason" placeholder="مثال: تعويض عن استطلاع متوقف"></div>
+     <div class="field full"><button class="btn primary" type="button" id="adjSubmit">تنفيذ التعديل</button></div>
+    </div>
+    <div class="msg" id="adjMsg"></div>
+   </div>
+  </div>
+
+  <div class="admin-panel hidden" id="adminPanel-surveys">
+   <div class="card">
+    <h3>إنشاء استطلاع</h3>
+    <div class="form-grid" style="margin-top:12px">
+     <div class="field"><label for="svTitle">العنوان</label><input id="svTitle" placeholder="عنوان الاستطلاع"></div>
+     <div class="field"><label for="svCategory">التصنيف</label><input id="svCategory" placeholder="مثال: تسوق"></div>
+     <div class="field"><label for="svMinutes">المدة (دقائق)</label><input id="svMinutes" type="number" min="1" value="5"></div>
+     <div class="field"><label for="svReward">المكافأة (جنيه)</label><input id="svReward" type="number" min="0" step="1" value="5"></div>
+     <div class="field full"><label for="svDesc">الوصف</label><textarea id="svDesc" placeholder="وصف قصير يظهر للمشارك"></textarea></div>
+     <div class="field full"><label><input id="svFunded" type="checkbox" checked style="width:auto"> الاستطلاع ممول (لن يظهر للمشاركين قبل تحديده كممول)</label></div>
+     <div class="field full"><button class="btn primary" type="button" id="svCreate">إنشاء الاستطلاع (مسودة)</button></div>
+    </div>
+    <div class="msg" id="svMsg"></div>
+   </div>
+   <div class="card" style="margin-top:14px">
+    <h3>الاستطلاعات</h3>
+    <div class="list" id="adminSurveysList" style="margin-top:12px"></div>
+    <div class="empty" id="adminSurveysEmpty">لا توجد استطلاعات بعد.</div>
+   </div>
+   <div class="card" style="margin-top:14px" id="questionPanel">
+    <h3>أسئلة الاستطلاع</h3>
+    <p class="muted" id="questionPanelTitle">اختر استطلاعًا من القائمة أعلاه.</p>
+    <div class="list" id="adminQuestionsList" style="margin-top:12px"></div>
+    <div class="form-grid" style="margin-top:14px">
+     <div class="field full"><label for="qPrompt">نص السؤال</label><input id="qPrompt" placeholder="اكتب السؤال"></div>
+     <div class="field"><label for="qType">نوع السؤال</label><select id="qType"><option value="single">اختيار واحد</option><option value="multi">اختيار متعدد</option><option value="text">نص حر</option><option value="scale">مقياس رقمي</option></select></div>
+     <div class="field"><label for="qOptions">الخيارات (مفصولة بفاصلة)</label><input id="qOptions" placeholder="السعر, الجودة, التوصيل"></div>
+     <div class="field full"><button class="btn primary" type="button" id="qAdd">إضافة السؤال</button></div>
+    </div>
+    <div class="msg" id="qMsg"></div>
+   </div>
+  </div>
+
+  <div class="admin-panel hidden" id="adminPanel-responses">
+   <div class="card">
+    <h3>مشاركات في انتظار المراجعة</h3>
+    <p class="muted">الاعتماد هو الذي يضيف المكافأة إلى رصيد المشارك. الرفض لا يضيف شيئًا.</p>
+    <div class="list" id="adminResponsesList" style="margin-top:12px"></div>
+    <div class="empty" id="adminResponsesEmpty">لا توجد مشاركات في انتظار المراجعة.</div>
+   </div>
+  </div>
+
+  <div class="admin-panel hidden" id="adminPanel-withdrawals">
+   <div class="card">
+    <h3>طلبات السحب</h3>
+    <p class="muted">المبلغ مجمّد من رصيد المستخدم عند الطلب. الاعتماد = موافقة، ثم «تم التحويل» لإنهاء الطلب، أو الرفض لإعادة المبلغ.</p>
+    <div class="list" id="adminWithdrawalsList" style="margin-top:12px"></div>
+    <div class="empty" id="adminWithdrawalsEmpty">لا توجد طلبات سحب.</div>
+   </div>
+  </div>
+
+  <div class="admin-panel hidden" id="adminPanel-partners">
+   <div class="card">
+    <h3>طلبات الشركات والباحثين</h3>
+    <div class="list" id="adminPartnersList" style="margin-top:12px"></div>
+    <div class="empty" id="adminPartnersEmpty">لا توجد طلبات شركات.</div>
+   </div>
+  </div>
+
+  <div class="admin-panel hidden" id="adminPanel-settings">
+   <div class="card">
+    <h3>إعدادات المنصة</h3>
+    <div class="form-grid" style="margin-top:12px">
+     <div class="field"><label for="setWallet">رقم محفظة الإيداع والسحب</label><input id="setWallet" placeholder="01xxxxxxxxx"></div>
+     <div class="field"><label for="setWhatsapp">رقم واتساب التواصل</label><input id="setWhatsapp" placeholder="+20..."></div>
+     <div class="field"><label for="setMin">الحد الأدنى للسحب (جنيه)</label><input id="setMin" type="number" min="1"></div>
+     <div class="field"><label for="setReferral">مكافأة الإحالة (جنيه)</label><input id="setReferral" type="number" min="0"></div>
+     <div class="field full"><button class="btn primary" type="button" id="setSave">حفظ الإعدادات</button></div>
+    </div>
+    <div class="msg" id="setMsg"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="footer-note">© 2026 رأيك | RAYAK — جميع الحقوق محفوظة</div>
 </main>
 
-<script>
-const pages=['home','login','signup','surveys','survey-details','wallet','referrals','profile','companies','about'];
-const drawer=document.getElementById('drawer'),backdrop=document.getElementById('backdrop');
-function openDrawer(){drawer.classList.add('open');backdrop.classList.add('show')}
-function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('show')}
-function showPage(name){
- if(!pages.includes(name)) return;
- pages.forEach(p=>document.getElementById('page-'+p).classList.toggle('active',p===name));
- document.querySelectorAll('#drawerLinks button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
- closeDrawer();window.scrollTo({top:0,behavior:'smooth'});
-}
-document.getElementById('menuOpen').onclick=openDrawer;
-document.getElementById('menuClose').onclick=closeDrawer;
-backdrop.onclick=closeDrawer;
-document.getElementById('quickProfile').onclick=()=>showPage('profile');
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showPage(b.dataset.go)}));
-const get=(k,d='')=>localStorage.getItem('rayak_'+k)??d;
-const set=(k,v)=>localStorage.setItem('rayak_'+k,v);
-function refresh(){
- const balance=Number(get('demoBalance','0'));
- document.getElementById('homeBalance').textContent=balance.toFixed(2)+' ج';
- document.getElementById('walletBalance').textContent=balance.toFixed(2)+' ج';
- document.getElementById('homeSurveys').textContent=get('demoSurveys','0');
- document.getElementById('companyWalletDisplay').textContent=get('walletNumber','يُضاف رقم المحفظة قبل الإطلاق');
- document.getElementById('adminWallet').value=get('walletNumber','');
- document.getElementById('adminContact').value=get('contactNumber','');
-}
-document.getElementById('signupForm').addEventListener('submit',e=>{e.preventDefault();alert('تم التحقق من النموذج تجريبيًا فقط. اربط Supabase لتفعيل إنشاء الحسابات.');});
-document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();alert('تسجيل الدخول غير مفعل قبل ربط نظام المصادقة.');});
-document.getElementById('surveyForm').addEventListener('submit',e=>{e.preventDefault();set('demoSurveys',String(Number(get('demoSurveys','0'))+1));refresh();alert('تم تسجيل المشاركة محليًا كتجربة فقط. لا توجد مكافأة مالية لأن الاستطلاع غير ممول.');});
-document.getElementById('participantWithdraw').addEventListener('submit',e=>{e.preventDefault();alert('تم اختبار النموذج فقط. لا يتم إرسال طلب حقيقي أو تنفيذ تحويل.');});
-document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();alert('حفظ تجريبي على الواجهة فقط.');});
-document.getElementById('companyContact').addEventListener('submit',e=>{e.preventDefault();alert('النموذج جاهز للربط، لكنه لا يرسل بيانات إلى الإدارة قبل إعداد خدمة استقبال آمنة.');});
-document.getElementById('copyRef').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('refLink').value);alert('تم النسخ');}catch{alert('انسخ النص يدويًا.');}});
-document.getElementById('saveAdmin').addEventListener('click',()=>{set('walletNumber',document.getElementById('adminWallet').value.trim());set('contactNumber',document.getElementById('adminContact').value.trim());refresh();alert('تم حفظ الإعدادات على هذا الجهاز فقط.');});
-
-document.querySelectorAll('[data-policy]').forEach(tab=>tab.addEventListener('click',()=>{
- const target=tab.dataset.policy;
- document.querySelectorAll('[data-policy]').forEach(x=>x.classList.toggle('active',x===tab));
- document.querySelectorAll('.policy-panel').forEach(panel=>panel.classList.toggle('active',panel.id===target));
-}));
-
-refresh();
-</script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./assets/vendor/supabase.js"></script>
+<script src="./assets/config.js"></script>
+<script src="./assets/app.js"></script>
 </body>
 </html>
