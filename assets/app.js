@@ -148,6 +148,8 @@
   /* ------------------------------ 4) حالة الدخول --------------------------- */
   async function initAuth() {
     if (!CONFIGURED) { refreshChrome(); return; }
+    /* Supabase يستهلك وسم type=recovery من الرابط أثناء التهيئة، فنلتقطه قبلها */
+    var hadRecoveryLink = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search);
     try {
       sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -168,7 +170,7 @@
       if (session) { loadProfile().then(refreshChrome); } else { profile = null; refreshChrome(); }
       if (evt === 'PASSWORD_RECOVERY') showRecovery();
     });
-    if (/type=recovery/.test(location.hash) || /type=recovery/.test(location.search)) showRecovery();
+    if (hadRecoveryLink) showRecovery();
     refreshChrome();
   }
 
