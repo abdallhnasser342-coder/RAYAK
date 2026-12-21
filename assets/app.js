@@ -315,6 +315,24 @@
     finally { busy(btn, false); }
   }
 
+  async function doForgotPassword(e) {
+    if (e) e.preventDefault();
+    var out = $('loginMsg');
+    clearMsg(out);
+    var em = String(($('loginEmail') && $('loginEmail').value) || '').trim();
+    if (!em || em.indexOf('@') < 1) { msg(out, 'اكتب بريدك الإلكتروني في الحقل أعلى الصفحة ثم اضغط "نسيت كلمة المرور".', 'err'); return; }
+    if (!CONFIGURED) { msg(out, NOT_CONFIGURED_MSG, 'err'); return; }
+    var btn = $('forgotPassword');
+    busy(btn, true, 'جارٍ الإرسال...');
+    try {
+      var r = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname });
+      if (r.error) { msg(out, errText(r.error), 'err'); return; }
+      msg(out, 'أرسلنا رابط تغيير كلمة المرور إلى ' + em + '. افتح الرسالة واضغط الرابط، وبعدها اكتب كلمة المرور الجديدة.', 'ok');
+      toast('تم إرسال رابط تغيير كلمة المرور', 'ok');
+    } catch (err) { msg(out, errText(err), 'err'); }
+    finally { busy(btn, false); }
+  }
+
   async function doResetPassword() {
     var out = $('securityMsg');
     clearMsg(out);
@@ -1065,6 +1083,7 @@
     if ($('profileForm')) $('profileForm').addEventListener('submit', doSaveProfile);
     if ($('companyContact')) $('companyContact').addEventListener('submit', doPartnerRequest);
     if ($('signOut')) $('signOut').addEventListener('click', doSignOut);
+    if ($('forgotPassword')) $('forgotPassword').addEventListener('click', doForgotPassword);
     if ($('resetPassword')) $('resetPassword').addEventListener('click', doResetPassword);
     if ($('saveNewPassword')) $('saveNewPassword').addEventListener('click', doSaveNewPassword);
     if ($('copyRef')) $('copyRef').addEventListener('click', async function () {
